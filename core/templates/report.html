@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{pilot_title}} | Pilot report</title>
+<!--
+  pilotwright customer report template.
+  The agent fills every {{placeholder}}, removes sections that do not apply, and never leaves a placeholder behind.
+  Repeat the marked <tr> rows as needed. No credentials, no personal data, account IDs masked by default.
+-->
+<style>
+  :root { --bg:#ffffff; --fg:#0f172a; --muted:#475569; --line:#e2e8f0; --card:#f8fafc;
+          --accent:#ea580c; --ok:#059669; --bad:#dc2626; --info:#0284c7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1b2a; --fg:#f0f4f8; --muted:#94a3b8; --line:#1e3a5f; --card:#132235;
+            --accent:#ff6b35; --ok:#34d399; --bad:#f87171; --info:#67e8f9; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:32px 16px 64px; }
+  header { border-bottom:3px solid var(--accent); padding-bottom:16px; margin-bottom:24px; }
+  .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:13px; }
+  h1 { font-size:32px; line-height:1.2; margin:6px 0; }
+  h2 { font-size:22px; margin:40px 0 12px; }
+  .meta { color:var(--muted); font-size:14px; }
+  .banner { background:var(--card); border-left:4px solid var(--info); padding:12px 16px; border-radius:6px; margin:16px 0; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  .card .num { font-size:28px; font-weight:800; }
+  .card .lbl { color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .table-wrap { overflow-x:auto; }
+  .pass { color:var(--ok); font-weight:700; } .fail { color:var(--bad); font-weight:700; }
+  code, pre { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:12px; overflow-x:auto; }
+  .diagram { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; overflow-x:auto; }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:12px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Pilot report</div>
+  <h1>{{pilot_title}}</h1>
+  <div class="meta">Prepared for {{customer}} · {{date}} · Environment: dev · Region: {{region}} · Account: ****{{account_last4}}</div>
+</header>
+
+<!-- Keep only for plan-only pilots -->
+<div class="banner"><strong>Design and plan only.</strong> Nothing was deployed for this report. Results below are the design and the Terraform plan, not live measurements.</div>
+
+<h2>What you asked for</h2>
+<p>{{customer_goal_in_their_words}}</p>
+
+<h2>At a glance</h2>
+<div class="cards">
+  <div class="card"><div class="num">{{requirements_met}}/{{requirements_total}}</div><div class="lbl">requirements shown working</div></div>
+  <div class="card"><div class="num">{{tests_passed}}/{{tests_total}}</div><div class="lbl">tests passed in AWS</div></div>
+  <div class="card"><div class="num">{{pilot_cost_measured}}</div><div class="lbl">measured pilot cost ({{cost_period}})</div></div>
+  <div class="card"><div class="num">{{end_to_end_time}}</div><div class="lbl">end-to-end run time (measured)</div></div>
+</div>
+
+<h2>What we built</h2>
+<p>{{solution_summary}}</p>
+<div class="diagram"><pre class="mermaid">
+{{mermaid_architecture}}
+</pre></div>
+
+<h2>Your requirements, and the evidence</h2>
+<div class="table-wrap"><table>
+  <tr><th>ID</th><th>Requirement</th><th>How the pilot meets it</th><th>Evidence</th><th>Status</th></tr>
+  <!-- repeat -->
+  <tr><td>{{req_id}}</td><td>{{req_text}}</td><td>{{how_met}}</td><td>{{test_id}}</td><td class="pass">{{status}}</td></tr>
+</table></div>
+
+<h2>Live results</h2>
+<p>Questions from your requirements, answered by the pilot on {{run_date}}.</p>
+<!-- repeat per business question -->
+<h3>{{business_question}}</h3>
+<pre>{{query_or_api_call}}</pre>
+<div class="table-wrap">{{result_table_html}}</div>
+
+<h2>Security and governance in place</h2>
+<ul>
+  <li>{{security_point}}</li>
+</ul>
+
+<h2>Cost</h2>
+<div class="table-wrap"><table>
+  <tr><th>Item</th><th>Pilot (measured)</th><th>Production (estimate)</th><th>Assumption</th></tr>
+  <!-- repeat -->
+  <tr><td>{{cost_item}}</td><td>{{measured}}</td><td>{{estimate}}</td><td>{{assumption}}</td></tr>
+</table></div>
+
+<h2>What this pilot does not cover</h2>
+<ul>
+  <li>{{not_covered}}</li>
+</ul>
+
+<h2>Path to production</h2>
+<div class="table-wrap"><table>
+  <tr><th>Step</th><th>What</th><th>Rough size</th></tr>
+  <!-- repeat -->
+  <tr><td>{{step_no}}</td><td>{{step}}</td><td>{{size}}</td></tr>
+</table></div>
+
+<h2>Appendix: test results</h2>
+<div class="table-wrap"><table>
+  <tr><th>Test</th><th>Requirement</th><th>Expected</th><th>Actual</th><th>Result</th><th>Time (UTC)</th></tr>
+  <!-- repeat -->
+  <tr><td>{{test_id}}</td><td>{{req_id}}</td><td>{{expected}}</td><td>{{actual}}</td><td class="pass">{{result}}</td><td>{{timestamp}}</td></tr>
+</table></div>
+
+<footer>
+  Prepared by {{owner_name}} ({{owner_contact}}). Built and tested in a dev environment with {{data_mode_description}}.
+  Resources are tagged Pilot={{pilot_name}} and scheduled for removal after {{expires_on}}.
+</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "neutral" });</script>
+</body>
+</html>

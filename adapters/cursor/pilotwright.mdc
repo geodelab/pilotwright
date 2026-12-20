@@ -1,0 +1,18 @@
+---
+description: pilotwright. Use when turning customer requirements, call transcripts and notes into a working AWS pilot (analysis, options, architecture, zone docs and DFDs, Terraform, optional dev deploy, evidence, HTML customer report).
+alwaysApply: false
+---
+
+# pilotwright
+
+Read these files completely, then follow them:
+
+- @.pilotwright/core/AGENT.md
+- @.pilotwright/core/standards/house-rules.md
+- @.pilotwright/core/standards/guardrails.md
+- @.pilotwright/core/standards/naming-standards.md
+- @.pilotwright/core/standards/terraform-rules.md
+
+Stage playbooks: `.pilotwright/core/workflow/`. Templates: `.pilotwright/core/templates/`. Config: `pilot.config.yaml`. Inputs: `inputs/`. Output: `pilot/`.
+
+Stop at every gate. Change AWS only in stage 6, only after `.pilotwright/scripts/guard-deploy.sh` passes and the user types the account ID. Never write credentials anywhere.

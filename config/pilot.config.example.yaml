@@ -1,0 +1,31 @@
+# Copy to the project root as pilot.config.yaml and fill it in.
+# Never put credentials in this file. pilotwright uses your AWS CLI profile.
+
+project: acme             # 3-12 chars, lowercase letters and digits: the prefix of every resource name
+pilot_name: sales-insights  # short name of this pilot, used in the Pilot tag
+owner: you@example.com    # Owner tag and contact in the report
+customer: Example Customer  # how the customer is named in the report
+
+aws:
+  profile: pilot-dev      # AWS CLI profile that points at your dev account
+  region: us-east-1
+  allowed_account_ids:    # pilotwright refuses to deploy anywhere else
+    - "123456789012"
+
+deploy:
+  mode: plan-only         # plan-only | deploy-to-dev
+  environment: dev        # pilots are always dev
+  max_daily_cost_usd: 20  # the agent stops and asks if the estimate is higher
+  state: local            # local | s3
+  # s3_backend_bucket: acme-dev-s3-tfstate
+  # s3_backend_key: pilots/sales-insights.tfstate
+
+pilot:
+  expires_on: "2027-01-31"  # ExpiresOn tag; tear down after this date
+
+data:
+  mode: synthetic         # synthetic | customer-approved (only with written approval for this dev account)
+
+report:
+  audience: business      # business | technical
+  mask_account_ids: true
